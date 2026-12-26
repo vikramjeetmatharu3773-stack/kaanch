@@ -11,7 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 
-/** Solid tier only. Phase P4 adds frosted and liquid tiers behind this same function. */
+/** Solid tier only. Add the frosted and liquid tiers behind this same function. */
 @Composable
 fun GlassSurface(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
     val shape = RoundedCornerShape(32.dp)

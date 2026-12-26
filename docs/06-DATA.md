@@ -22,6 +22,6 @@ Rules
 - Every schema change has a written Migration and a migration test. Never use destructive migration.
 - Export the Room schema to the repo.
 
-## Backup file (.kaanch, JSON)
+## Backup file (.musicbackup, JSON)
 { "version": 1, "settings": {}, "glassPresets": [], "playlists": [], "userData": [], "tags": [], "stats": [] }
 Songs are referenced by stable key. Import validates the whole file first, then applies in one transaction.

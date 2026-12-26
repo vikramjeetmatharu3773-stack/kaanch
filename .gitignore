@@ -3,3 +3,11 @@ build/
 local.properties
 *.jks
 *.keystore
+.idea/
+*.iml
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
