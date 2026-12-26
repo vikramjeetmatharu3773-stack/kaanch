@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Music</string>
+    <string name="permission_text">Your music stays on this phone. Allow audio access to see your songs.</string>
+    <string name="allow">Allow</string>
+    <string name="empty_library">No songs found.</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="next">Next</string>
+</resources>
