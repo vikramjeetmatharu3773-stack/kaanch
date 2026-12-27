@@ -86,7 +86,7 @@ class PlaybackSessionCallback(private val service: PlaybackService) : MediaLibra
             val result = runCatching {
                 withContext(AppDispatchers.io) { block() }
             }.onFailure { CrashLog.log("PlaybackSessionCallback", "Library call failed", it) }
-                .getOrElse { _ -> LibraryResult.ofError<T>(LibraryResult.RESULT_ERROR_UNKNOWN) }
+                .getOrElse { _ -> LibraryResult.ofError(LibraryResult.RESULT_ERROR_UNKNOWN) as LibraryResult<T> }
             future.set(result)
         }
         return future
