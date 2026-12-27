@@ -36,9 +36,14 @@ class SettingsSpecTest {
     }
 
     @Test
-    fun `all defaults are non-null strings`() {
-        SettingsSpec.defs.forEach { def ->
-            assert(def.defaultValue.isNotBlank()) { "${def.key} has blank default" }
-        }
+    fun `blank defaults are only the intentional free-text fields`() {
+        val blank = SettingsSpec.defs.filter { it.defaultValue.isBlank() }.map { it.key }.toSet()
+        assert(blank == setOf("tags.splitExceptions", "audio.eqBands")) { "unexpected blank defaults: $blank" }
+    }
+
+    @Test
+    fun `every choice def has at least one choice`() {
+        SettingsSpec.defs.filter { it.kind == com.zonehunterx.kaanch.data.prefs.SettingKind.CHOICE }
+            .forEach { def -> assert(def.choices.isNotEmpty()) { "${def.key} choice has no options" } }
     }
 }

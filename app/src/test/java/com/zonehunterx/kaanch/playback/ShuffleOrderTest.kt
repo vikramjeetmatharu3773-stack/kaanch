@@ -30,14 +30,29 @@ class ShuffleOrderTest {
     }
 
     @Test
-    fun `albums groups by album and preserves track order`() {
-        val keys = listOf("t2", "t1", "t4", "t3")
-        val albumOf = mapOf("t1" to "A", "t2" to "A", "t3" to "B", "t4" to "B")
+    fun `albums keeps each album contiguous`() {
+        val keys = listOf("t1", "t2", "t3", "t4", "t5", "t6")
+        val albumOf = mapOf("t1" to "A", "t2" to "A", "t3" to "B", "t4" to "B", "t5" to "C", "t6" to "C")
         val result = ShuffleOrder.albums(keys, { albumOf[it] ?: "" }, Random(1))
-        assert(result.containsAll(listOf("t1", "t2", "t3", "t4"))) { "all tracks present" }
-        val a1 = result.indexOf("t1"); val a2 = result.indexOf("t2")
-        val b1 = result.indexOf("t3"); val b2 = result.indexOf("t4")
-        assert(a1 < a2) { "album A tracks stay in order" }
-        assert(b1 < b2) { "album B tracks stay in order" }
+        assert(result.sorted() == keys.sorted()) { "all tracks present" }
+        // Each album's tracks must appear as one unbroken run.
+        for (album in listOf("A", "B", "C")) {
+            val members = keys.filter { albumOf[it] == album }
+            val indices = result.map { it to (albumOf[it] == album) }.filter { it.second }.map { result.indexOf(it.first) }
+            val first = indices.min(); val last = indices.max()
+            val between = result.subList(first, last + 1).count { albumOf[it] == album }
+            assert(between == members.size) { "album $album not contiguous" }
+        }
+    }
+
+    @Test
+    fun `albums preserves relative order inside each album`() {
+        val keys = listOf("t1", "t2", "t3", "t4")
+        val albumOf = mapOf("t1" to "A", "t2" to "A", "t3" to "B", "t4" to "B")
+        val result = ShuffleOrder.albums(keys, { albumOf[it] ?: "" }, Random(7))
+        val a = result.filter { albumOf[it] == "A" }
+        val b = result.filter { albumOf[it] == "B" }
+        assert(a == listOf("t1", "t2")) { "album A order preserved, got $a" }
+        assert(b == listOf("t3", "t4")) { "album B order preserved, got $b" }
     }
 }
