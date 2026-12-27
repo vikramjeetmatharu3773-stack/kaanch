@@ -80,16 +80,13 @@ class PlaybackSessionCallback(private val service: PlaybackService) : MediaLibra
 
     // ---- Library tree for Android Auto and other MediaBrowser clients ----
 
-    private fun <T> libraryCall(block: suspend () -> LibraryResult<T>): ListenableFuture<LibraryResult<T>> {
+    private fun <T : Any> libraryCall(block: suspend () -> LibraryResult<T>): ListenableFuture<LibraryResult<T>> {
         val future = SettableFuture.create<LibraryResult<T>>()
         service.serviceScope.launch {
             val result = runCatching {
                 withContext(AppDispatchers.io) { block() }
             }.onFailure { CrashLog.log("PlaybackSessionCallback", "Library call failed", it) }
-                .fold(
-                    onSuccess = { it },
-                    onFailure = { _ -> LibraryResult.ofError(LibraryResult.RESULT_ERROR_UNKNOWN) as LibraryResult<T> }
-                )
+                .getOrElse { LibraryResult.ofError<T>(LibraryResult.RESULT_ERROR_UNKNOWN) }
             future.set(result)
         }
         return future
