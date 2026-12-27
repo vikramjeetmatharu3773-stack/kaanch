@@ -61,7 +61,15 @@ fun rememberColorScheme(settings: Settings, artwork: ArtworkPalette?, dark: Bool
                 val wm = WallpaperManager.getInstance(context)
                 wm.getWallpaperColors(if (dark) WallpaperManager.FLAG_SYSTEM else WallpaperManager.FLAG_SYSTEM)
             }.onFailure { CrashLog.log("Theme", "Wallpaper colour unavailable", it) }.getOrNull()
-            (wc?.primaryColor ?: wc?.secondaryColor)?.let { Color(it) }
+            val colorInt = wc?.primaryColor ?: wc?.secondaryColor
+            colorInt?.let { intColor ->
+                Color(
+                    red = ((intColor shr 16) and 0xFF).toFloat() / 255f,
+                    green = ((intColor shr 8) and 0xFF).toFloat() / 255f,
+                    blue = (intColor and 0xFF).toFloat() / 255f,
+                    alpha = ((intColor ushr 24) and 0xFF).toFloat() / 255f
+                )
+            }
         }
     }
     val accent = when (source) {
