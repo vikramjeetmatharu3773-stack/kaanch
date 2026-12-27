@@ -17,9 +17,15 @@ class FormatTest {
     }
 
     @Test
-    fun `formatBytes`() {
+    fun `formatTime clamps negative`() {
+        assert(formatTime(-500) == "0:00")
+    }
+
+    @Test
+    fun `formatBytes KB MB GB`() {
         assert(formatBytes(500) == "0 KB")
-        assert(formatBytes(1500) == "1 KB")
-        assert(formatBytes(1_500_000) == "1.5 MB")
+        assert(formatBytes(2048) == "2 KB")
+        assert(formatBytes(1_500_000) == "1.4 MB")
+        assert(formatBytes(3L * 1024 * 1024 * 1024) == "3.00 GB")
     }
 }

@@ -315,7 +315,7 @@
 <string name="onb_finish">ਸਮਾਪਤ ਕਰੋ</string>
 <string name="onb_folder_pick_hint">ਇਕ ਜਾਂ ਇੱਕ ਤੋਂ ਵੱਧ ਫ਼ੋਲਡਰ ਚੁਣੋ ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਆਡੀਓ ਹੋਵੇ।</string>
 <string name="onb_how_title">Music ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ</string>
-<string name="onb_how_body">ਸਭ ਕੁਝ ਇਸ ਫ਼ੋਨ 'ਤੇ ਆਫ਼ਲਾਈਨ ਰਹਿੰਦਾ ਹੈ। Music ਕੁਝ ਵੀ ਕਿਸੇ ਜਗ੍ਹਾ ਨਹੀਂ ਭੇਜਦਾ।</string>
+<string name="onb_how_body">ਸਭ ਕੁਝ ਇਸ ਫ਼ੋਨ \'ਤੇ ਆਫ਼ਲਾਈਨ ਰਹਿੰਦਾ ਹੈ। Music ਕੁਝ ਵੀ ਕਿਸੇ ਜਗ੍ਹਾ ਨਹੀਂ ਭੇਜਦਾ।</string>
 <string name="onb_preview_play">ਪਲੇਬੈਕ ਝਲਕ</string>
 <string name="onb_preview_queue">ਕਤਾਰ ਝਲਕ</string>
 <string name="onb_preview_subtitle">ਸਮਾਪਤ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਪਲੇਅਰ ਅਜ਼ਮਾਓ।</string>
@@ -368,7 +368,7 @@
 <string name="queue_title">ਕਤਾਰ</string>
 <string name="recap_hint">ਤੁਹਾਡੇ ਸੰਗੀਤ ਦਾ ਸਾਲ ਇਕ ਨਜ਼ਰ ਵਿੱਚ।</string>
 <string name="recap_preview">ਪੁਨਰਵর্ণਨ ਝਲਕ</string>
-<string name="recap_privacy">ਇਹ ਪੁਨਰਵੰਨ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਡਿਵਾਈਸ 'ਤੇ ਸੰਭਾਲੇ ਗਏ ਡੇਟਾ ਵਾਲਾ ਹੈ।</string>
+<string name="recap_privacy">ਇਹ ਪੁਨਰਵੰਨ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਡਿਵਾਈਸ \'ਤੇ ਸੰਭਾਲੇ ਗਏ ਡੇਟਾ ਵਾਲਾ ਹੈ।</string>
 <string name="recap_rendering">ਪੁਨਰਵੰਨ ਤਿਆਰ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…</string>
 <string name="recap_share">ਪੁਨਰਵੰਨ ਸਾਂਝਾ ਕਰੋ</string>
 <string name="recap_subject">%1$d ਲਈ ਸੰਗੀਤ ਪੁਨਰਵੰਨ</string>
@@ -436,18 +436,18 @@
 <string name="set_nav_tabs">ਟੈਬ</string>
 <string name="set_notification_extra_buttons">ਸੂਚਨਾ ਬਟਨ</string>
 <string name="set_onboarding_done">ਓਨਬੋਰਡਿੰਗ ਪੂਰੀ</string>
-<string name="set_play_auto_start_headset">ਹੈੱਡਸੈੱਟ 'ਤੇ ਸਵੈ-ਆਰੰਭ ਕਰੋ</string>
+<string name="set_play_auto_start_headset">ਹੈੱਡਸੈੱਟ \'ਤੇ ਸਵੈ-ਆਰੰਭ ਕਰੋ</string>
 <string name="set_play_crossfade_sec">ਕ੍ਰਾਸਫੇਡ</string>
 <string name="set_play_duck_for_notifications">ਸੂਚਨਾਵਾਂ ਲਈ ਘਟਾਓ</string>
 <string name="set_play_fade_ms">ਫੇਡ</string>
 <string name="set_play_gapless">ਗੈਪਲੈਸ</string>
 <string name="set_play_long_file_resume_min">ਲੰਬੀ ਫ਼ਾਈਲ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ</string>
-<string name="set_play_pause_on_unplug">ਪਲੱਗ ਕੱਢਣ 'ਤੇ ਰੋਕੋ</string>
+<string name="set_play_pause_on_unplug">ਪਲੱਗ ਕੱਢਣ \'ਤੇ ਰੋਕੋ</string>
 <string name="set_play_previous_restart_after">ਪਿਛਲਾ ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ</string>
 <string name="set_play_restore_queue">ਕਤਾਰ ਬਹਾਲ ਕਰੋ</string>
 <string name="set_play_resume_after_call">ਕਾਲ ਤੋਂ ਬਾਅਦ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ</string>
 <string name="set_play_seek_step">ਖੋਜ ਕਦਮ</string>
-<string name="set_play_stop_on_app_swipe">ਐਪ ਸਵਾਈਪ 'ਤੇ ਰੋਕੋ</string>
+<string name="set_play_stop_on_app_swipe">ਐਪ ਸਵਾਈਪ \'ਤੇ ਰੋਕੋ</string>
 <string name="set_player_buttons">ਪਲੇਅਰ ਬਟਨ</string>
 <string name="set_player_style">ਪਲੇਅਰ ਸ਼ੈਲੀ</string>
 <string name="set_reset_all">ਸਾਰੀਆਂ ਸੈਟਿੰਗਾਂ ਰੀਸੈਟ ਕਰੋ</string>
@@ -455,7 +455,7 @@
 <string name="set_scan_min_kb">ਨਿਮਨਤਮ ਆਕਾਰ</string>
 <string name="set_scan_min_seconds">ਨਿਮਨਤਮ ਮਿਆਦ</string>
 <string name="set_scan_mode">ਸਕੈਨ ਮੋਡ</string>
-<string name="set_scan_on_launch">ਸ਼ੁਰੂਆਤ 'ਤੇ ਸਕੈਨ ਕਰੋ</string>
+<string name="set_scan_on_launch">ਸ਼ੁਰੂਆਤ \'ਤੇ ਸਕੈਨ ਕਰੋ</string>
 <string name="set_section_appearance">ਦਿਖਾਵਟ</string>
 <string name="set_section_audio">ਆਡੀਓ</string>
 <string name="set_section_gestures">ਇਸ਼ਾਰੇ</string>
@@ -481,7 +481,7 @@
 <string name="set_theme_text_scale">ਪਾਠ ਆਕਾਰ</string>
 <string name="section_gallery">ਗੈਲਰੀ</string>
 <string name="settings_no_results">ਤੁਹਾਡੀ ਖੋਜ ਨਾਲ ਕੋਈ ਸੈਟਿੰਗ ਮੇਲ ਨਹੀਂ ਖਾਂਦੀ।</string>
-<string name="settings_reset_all_confirm">ਹਰ ਸੈਟਿੰਗ ਨੂੰ ਡਿਫਾਲਟ 'ਤੇ ਰੀਸੈਟ ਕਰੋ? ਇਹ ਵਾਪਸ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।</string>
+<string name="settings_reset_all_confirm">ਹਰ ਸੈਟਿੰਗ ਨੂੰ ਡਿਫਾਲਟ \'ਤੇ ਰੀਸੈਟ ਕਰੋ? ਇਹ ਵਾਪਸ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।</string>
 <string name="settings_reset_all_hint">ਸਾਰੀ ਸੰਭਾਲੀ ਗਈ ਸੈਟਿੰਗਾਂ ਮਿਟਾਓ ਅਤੇ ਨਵੇ ਸਿਰਏ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ।</string>
 <string name="settings_search_hint">ਸੈਟਿੰਗਾਂ ਖੋਜੋ…</string>
 <string name="settings_title">ਸੈਟਿੰਗਾਂ</string>
@@ -567,7 +567,7 @@
 <string name="tags_empty">ਅਜੇ ਕੋਈ ਟੈਗ ਕੀਤਾ ਗਾਣਾ ਨਹੀਂ ਹੈ।</string>
 <string name="tile_label">Music</string>
 <string name="timer_active_minutes">%1$d ਬਾਕੀ</string>
-<string name="timer_active_queue">ਕਤਾਰ ਖਤਮ ਹੋਣ 'ਤੇ ਰੁਕੋ</string>
+<string name="timer_active_queue">ਕਤਾਰ ਖਤਮ ਹੋਣ \'ਤੇ ਰੁਕੋ</string>
 <string name="timer_active_song">ਇਸ ਗਾਣੇ ਤੋਂ ਬਾਅਦ ਰੁਕੋ</string>
 <string name="timer_end_queue">ਕਤਾਰ ਦਾ ਅੰਤ</string>
 <string name="timer_end_song">ਗਾਣੇ ਦਾ ਅੰਤ</string>
