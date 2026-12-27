@@ -39,6 +39,7 @@ fun <T> ReorderableColumn(
     val swapPx = with(density) { 44.dp.toPx() }
     var draggingKey by remember { mutableStateOf<Any?>(null) }
     Column(modifier = modifier) {
+        val columnScope = this
         items(items, indexed = true) { index, item ->
             val k = key(item)
             val dragging = draggingKey == k
@@ -87,7 +88,7 @@ fun <T> ReorderableColumn(
                     .zIndex(if (dragging) 2f else 0f)
                     .graphicsLayer { translationY = if (dragging) accumulated else 0f }
             ) {
-                content(this@Column, item, index, handle, dragging)
+                content(columnScope, item, index, handle, dragging)
             }
         }
     }
