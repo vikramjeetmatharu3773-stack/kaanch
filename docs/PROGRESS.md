@@ -3,8 +3,8 @@
 **Package:** `com.zonehunterx.kaanch`  
 **User-visible name:** Music  
 **Internal/theme:** `Theme.Kaanch`  
-**Status:** All source written, being compiled via CI. Last run: 52077485742 (commit 7d43911) — pending.  
-**Last commit pushed:** `7d43911` — fixes Theme wallpaper Color construction using Float component constructor (Compose Color(Int) is internal).
+**Status:** All source written, being compiled via CI. Last run: 52077916169 (commit 0bbbcd4) — pending.  
+**Last commit pushed:** `0bbbcd4` — fixes Theme wallpaper color nullable chain (colors?.primaryColor ?: colors?.secondaryColor ?: return@let null).
 
 ## Done means (from BUILD-PLAN.md)
 
