@@ -21,7 +21,7 @@ class ShuffleOrderTest {
 
     @Test
     fun `tracks empty stays empty`() {
-        assert(ShuffleOrder.tracks(emptyList()) == emptyList())
+        assert(ShuffleOrder.tracks(emptyList<String>()) == emptyList<String>())
     }
 
     @Test

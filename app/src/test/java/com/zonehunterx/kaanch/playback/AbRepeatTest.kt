@@ -33,14 +33,14 @@ class AbRepeatTest {
     }
 
     @Test
-    fun `setA removes B if B <= A`() {
+    fun `setA removes B when B not greater than A`() {
         val s = AbRepeatLogic.setA(AbRepeatState(aMs = 100L, bMs = 50L, enabled = true), 200L)
         assert(s.aMs == 200L)
         assert(s.bMs == null) { "B removed when B <= A" }
     }
 
     @Test
-    fun `setB enables only when A exists and B > A`() {
+    fun `setB enables only when A exists and B is greater than A`() {
         val s1 = AbRepeatLogic.setB(AbRepeatState(), 100L)
         assert(s1.enabled == false) { "no A, not enabled" }
 
@@ -53,7 +53,7 @@ class AbRepeatTest {
     }
 
     @Test
-    fun `isComplete true when A and B set and B > A`() {
+    fun `isComplete true when A and B set and B is greater than A`() {
         assert(AbRepeatState(aMs = 100L, bMs = 200L, enabled = true).isComplete)
         assert(!AbRepeatState(aMs = 100L, bMs = null, enabled = true).isComplete)
         assert(!AbRepeatState(aMs = 200L, bMs = 100L, enabled = true).isComplete)
