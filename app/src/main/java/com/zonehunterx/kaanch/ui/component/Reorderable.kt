@@ -47,47 +47,46 @@ fun <T> ReorderableColumn(
             var accumulated by remember(k) { mutableFloatStateOf(0f) }
             var rowHeight by remember(k) { mutableFloatStateOf(swapPx) }
             val threshold = if (rowHeight > 1f) rowHeight * 0.5f else swapPx
+            val handle = Modifier.pointerInput(k) {
+                detectDragGesturesAfterLongPress(
+                    onDragStart = {
+                        draggingKey = k
+                        accumulated = 0f
+                    },
+                    onDrag = { change, drag ->
+                        change.consume()
+                        accumulated += drag.y
+                        // Swap with the neighbouring row once past half a row height.
+                        while (abs(accumulated) > threshold) {
+                            val dir = if (accumulated > 0f) 1 else -1
+                            val from = currentIndex
+                            val to = from + dir
+                            if (to !in currentItems.indices) {
+                                accumulated = 0f
+                                break
+                            }
+                            latestOnMove(from, to)
+                            accumulated -= dir * rowHeight
+                        }
+                    },
+                    onDragEnd = {
+                        draggingKey = null
+                        accumulated = 0f
+                    },
+                    onDragCancel = {
+                        draggingKey = null
+                        accumulated = 0f
+                    }
+                )
+            }
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .onSizeChanged { rowHeight = it.height.toFloat() }
                     .zIndex(if (dragging) 2f else 0f)
                     .graphicsLayer { translationY = if (dragging) accumulated else 0f }
-            ) {
-                val handle = Modifier.pointerInput(k) {
-                    detectDragGesturesAfterLongPress(
-                        onDragStart = {
-                            draggingKey = k
-                            accumulated = 0f
-                        },
-                        onDrag = { change, drag ->
-                            change.consume()
-                            accumulated += drag.y
-                            // Swap with the neighbouring row once past half a row height.
-                            while (abs(accumulated) > threshold) {
-                                val dir = if (accumulated > 0f) 1 else -1
-                                val from = currentIndex
-                                val to = from + dir
-                                if (to !in currentItems.indices) {
-                                    accumulated = 0f
-                                    break
-                                }
-                                latestOnMove(from, to)
-                                accumulated -= dir * rowHeight
-                            }
-                        },
-                        onDragEnd = {
-                            draggingKey = null
-                            accumulated = 0f
-                        },
-                        onDragCancel = {
-                            draggingKey = null
-                            accumulated = 0f
-                        }
-                    )
-                }
-                content(item, index, handle, dragging)
-            }
+            ) { }
+            content(item, index, handle, dragging)
         }
     }
 }
