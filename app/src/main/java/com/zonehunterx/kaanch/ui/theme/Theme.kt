@@ -60,7 +60,7 @@ fun rememberColorScheme(settings: Settings, artwork: ArtworkPalette?, dark: Bool
             val wm = WallpaperManager.getInstance(context)
             val colors = wm.getWallpaperColors(if (dark) WallpaperManager.FLAG_SYSTEM else WallpaperManager.FLAG_SYSTEM)
             colors?.primaryColor ?: colors?.secondaryColor
-        }.onFailure { CrashLog.log("Theme", "Wallpaper colour unavailable", it) }.getOrNull()?.let { Color(it) } ?: Color(0)
+        }.onFailure { CrashLog.log("Theme", "Wallpaper colour unavailable", it) }.getOrNull()?.let { c -> Color(c.toLong()) } ?: Color(0L)
     }
     val accent = when (source) {
         "artwork" -> artwork?.vibrant ?: artwork?.dominant ?: MusicColors.Marigold
