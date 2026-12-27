@@ -288,7 +288,7 @@ class PlaybackService : MediaLibraryService() {
     }
 
     override fun onDestroy() {
-        serviceScope.cancel()
+        runCatching { publishWidgetStopped(container.appScope) }; serviceScope.cancel()
         runCatching { exo.removeListener(playerListener) }
         runCatching { session.release() }
         runCatching { exo.release() }

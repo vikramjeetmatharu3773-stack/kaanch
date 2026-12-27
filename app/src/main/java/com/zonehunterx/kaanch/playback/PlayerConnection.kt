@@ -48,6 +48,7 @@ class PlayerConnection(
     internal var loadedCursor: Int = 0
     internal var windowBase: Int = 0
     private var pollTick = 0
+    private var pendingPlay: PendingPlay? = null
 
     private val playerListener = object : Player.Listener {
         override fun onEvents(player: Player, events: Player.Events) {
@@ -71,7 +72,13 @@ class PlayerConnection(
                 syncFromController()
                 startTicker()
                 restoreLocalQueue()
+                val pending = pendingPlay
+                if (pending != null) {
+                    pendingPlay = null
+                    playQueue(pending.keys, pending.startIndex, pending.positionMs)
+                }
             } catch (t: Throwable) {
+                pendingPlay = null
                 CrashLog.log("PlayerConnection", "Connect failed", t)
                 _state.value = _state.value.copy(connected = false, message = "player_unavailable")
             }
@@ -155,7 +162,13 @@ class PlayerConnection(
 
     fun playQueue(keys: List<String>, startIndex: Int = 0, positionMs: Long = 0L) {
         if (keys.isEmpty()) return
-        val c = ensureConnected() ?: return
+        val c = controller
+        if (c == null) {
+            // Cold start: remember the request and play as soon as the controller connects.
+            pendingPlay = PendingPlay(keys, startIndex, positionMs)
+            connect()
+            return
+        }
         val safeStart = startIndex.coerceIn(keys.indices)
         baseOrder = keys
         val mode = _state.value.shuffleMode
@@ -259,3 +272,5 @@ class PlayerConnection(
         const val WINDOW = PlayerConstants.WINDOW
     }
 }
+
+private data class PendingPlay(val keys: List<String>, val startIndex: Int, val positionMs: Long)

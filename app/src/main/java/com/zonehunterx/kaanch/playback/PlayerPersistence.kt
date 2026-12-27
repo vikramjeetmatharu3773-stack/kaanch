@@ -11,6 +11,7 @@ internal fun PlayerConnection.restoreLocalQueue() {
     scope.launch {
         val restore = runCatching { settingsStore.current().bool("play.restoreQueue") }.getOrDefault(true)
         if (!restore) return@launch
+        if (_state.value.isPlaying || controller?.playWhenReady == true) return@launch
         val snap = withContext(AppDispatchers.io) { runCatching { qs.loadSnapshot() }.getOrNull() } ?: return@launch
         if (snap.keys.isEmpty()) return@launch
         val c = controller ?: return@launch

@@ -156,6 +156,7 @@ private fun PlaybackService.tick() {
 
     val cf = settings.float("play.crossfadeSec")
     if (cf > 0f && playing) crossfader.maybeStart(cf) { refreshGainForCurrent() }
+    syncWidgetState()
 }
 
 private fun PlaybackService.clearResume(force: Boolean) {

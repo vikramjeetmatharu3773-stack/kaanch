@@ -128,3 +128,29 @@ fun PlayerConnection.clearQueue() {
     persistQueueAsync(emptyList(), 0, _state.value.shuffleMode, c.repeatMode, 0L)
     syncFromController()
 }
+
+/** Starts a queue in order (shuffle off), even after a cold connect. */
+fun PlayerConnection.playInOrder(keys: List<String>, startIndex: Int = 0, mode: String = "off") {
+    if (keys.isEmpty()) return
+    _state.value = _state.value.copy(shuffleMode = mode)
+    playQueue(keys, startIndex)
+}
+
+/** Starts a queue with track or album shuffle (the start song plays first, the rest is shuffled). */
+fun PlayerConnection.playShuffled(keys: List<String>, startIndex: Int = 0, mode: String = "tracks") {
+    if (keys.isEmpty()) return
+    _state.value = _state.value.copy(shuffleMode = mode)
+    playQueue(keys, startIndex)
+}
+
+/** Re-inserts a song at a queue position (used by Undo after removing a queue item). */
+fun PlayerConnection.restoreQueueItem(index: Int, key: String) {
+    val c = controller ?: return
+    val safe = index.coerceIn(0, c.mediaItemCount)
+    c.addMediaItems(safe, listOf(unresolved(key)))
+    val pos = safe.coerceIn(0, allKeys.size)
+    allKeys = allKeys.toMutableList().apply { add(pos, key) }
+    loadedCursor = (loadedCursor + 1).coerceAtMost(allKeys.size)
+    syncFromController()
+    persistQueueAsync(rowsForPersistence(), currentFullIndex(), _state.value.shuffleMode, c.repeatMode, c.currentPosition)
+}

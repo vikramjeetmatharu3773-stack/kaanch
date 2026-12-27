@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="search"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_search"
+        android:shortcutShortLabel="@string/shortcut_search_short"
+        android:shortcutLongLabel="@string/shortcut_search_long">
+        <intent
+            android:action="com.zonehunterx.kaanch.action.OPEN_SEARCH"
+            android:targetPackage="com.zonehunterx.kaanch"
+            android:targetClass="com.zonehunterx.kaanch.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="now_playing"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_play"
+        android:shortcutShortLabel="@string/shortcut_now_short"
+        android:shortcutLongLabel="@string/shortcut_now_long">
+        <intent
+            android:action="com.zonehunterx.kaanch.action.OPEN_NOW_PLAYING"
+            android:targetPackage="com.zonehunterx.kaanch"
+            android:targetClass="com.zonehunterx.kaanch.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="driving"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_drive"
+        android:shortcutShortLabel="@string/shortcut_drive_short"
+        android:shortcutLongLabel="@string/shortcut_drive_long">
+        <intent
+            android:action="com.zonehunterx.kaanch.action.OPEN_DRIVING"
+            android:targetPackage="com.zonehunterx.kaanch"
+            android:targetClass="com.zonehunterx.kaanch.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="settings"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_settings"
+        android:shortcutShortLabel="@string/shortcut_settings_short"
+        android:shortcutLongLabel="@string/shortcut_settings_long">
+        <intent
+            android:action="com.zonehunterx.kaanch.action.OPEN_SETTINGS"
+            android:targetPackage="com.zonehunterx.kaanch"
+            android:targetClass="com.zonehunterx.kaanch.MainActivity" />
+    </shortcut>
+</shortcuts>
