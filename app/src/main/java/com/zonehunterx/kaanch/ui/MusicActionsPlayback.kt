@@ -14,7 +14,6 @@ import com.zonehunterx.kaanch.playback.addToQueue
 import com.zonehunterx.kaanch.playback.clearQueue
 import com.zonehunterx.kaanch.playback.playInOrder
 import com.zonehunterx.kaanch.playback.playNext
-import com.zonehunterx.kaanch.playback.playQueue
 import com.zonehunterx.kaanch.playback.playShuffled
 import com.zonehunterx.kaanch.ui.component.RowSwipeKind
 import kotlinx.coroutines.launch
@@ -76,7 +75,7 @@ fun MusicViewModel.setRating(key: String, rating: Int) {
 }
 
 fun MusicViewModel.setLyricsOffset(key: String, offsetMs: Long) {
-    scope.launch { runCatching { withContext(AppDispatchers.IO) { library.setLyricsOffset(key, offsetMs) } } }
+    scope.launch { runCatching { withContext(AppDispatchers.io) { library.setLyricsOffset(key, offsetMs) } } }
 }
 
 fun MusicViewModel.addToQueue(songs: List<SongEntity>) {

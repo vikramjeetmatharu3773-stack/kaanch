@@ -22,6 +22,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,11 +31,13 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zonehunterx.kaanch.R
 import com.zonehunterx.kaanch.ui.MusicViewModel
+import com.zonehunterx.kaanch.ui.cancelScan
 import com.zonehunterx.kaanch.ui.component.ArtCard
 import com.zonehunterx.kaanch.ui.component.EmptyState
 import com.zonehunterx.kaanch.ui.component.SongRow
-import com.zonehunterx.kaanch.ui.component.onSongLongPress
-import com.zonehunterx.kaanch.ui.component.onSongTap
+import com.zonehunterx.kaanch.ui.onSongLongPress
+import com.zonehunterx.kaanch.ui.onSongTap
+import com.zonehunterx.kaanch.ui.scanNow
 
 /** Home: greeting, search/settings, chips, album carousel, playlists and recently added. */
 @Composable

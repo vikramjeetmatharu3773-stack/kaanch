@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import com.kyant.backdrop.Backdrop
 import com.kyant.backdrop.backdrops.rememberCanvasBackdrop
@@ -59,7 +60,7 @@ fun rememberColorScheme(settings: Settings, artwork: ArtworkPalette?, dark: Bool
             val wm = WallpaperManager.getInstance(context)
             val colors = wm.getWallpaperColors(if (dark) WallpaperManager.FLAG_SYSTEM else WallpaperManager.FLAG_SYSTEM)
             colors?.primaryColor ?: colors?.secondaryColor
-        }.onFailure { CrashLog.log("Theme", "Wallpaper colour unavailable", it) }.getOrNull()?.let { Color(it) }
+        }.onFailure { CrashLog.log("Theme", "Wallpaper colour unavailable", it) }.getOrNull()?.let { Color(it ?: 0) }
     }
     val accent = when (source) {
         "artwork" -> artwork?.vibrant ?: artwork?.dominant ?: MusicColors.Marigold

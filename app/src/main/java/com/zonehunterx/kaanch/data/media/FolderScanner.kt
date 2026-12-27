@@ -126,15 +126,15 @@ class FolderScanner(private val context: Context, private val songDao: SongDao) 
             val duration = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull()
                 ?: return null
             if (duration <= 0) return null
-            fun meta(key: String): String =
-                runCatching { retriever.extractMetadata(key) }.getOrNull()?.trim().orEmpty()
+            fun meta(metaKey: String): String =
+                runCatching { retriever.extractMetadata(metaKey) }.getOrNull()?.trim().orEmpty()
 
             val title = meta(MediaMetadataRetriever.METADATA_KEY_TITLE).ifBlank { name.substringBeforeLast('.') }
             val artist = meta(MediaMetadataRetriever.METADATA_KEY_ARTIST)
             val albumArtist = meta(MediaMetadataRetriever.METADATA_KEY_ALBUMARTIST).ifBlank { artist }
             val year = meta(MediaMetadataRetriever.METADATA_KEY_YEAR).take(4).toIntOrNull() ?: 0
-            val track = meta(MediaMetadataRetriever.METADATA_KEY_TRACK).substringBefore('/').toIntOrNull() ?: 0
-            val disc = meta(MediaMetadataRetriever.METADATA_KEY_DISC_NUMBER).substringBefore('/').toIntOrNull() ?: 0
+            val track = meta(MediaMetadataRetriever.METADATA_KEY_CD_TRACK_NUMBER).substringBefore('/').toIntOrNull() ?: 0
+            val disc = 0
             val gain = TagReader.readReplayGain(context, uri)
             return ScannedSong(
                 key = key,

@@ -52,9 +52,11 @@ class QuickTile : TileService() {
             var title = ""
             if (key != null) {
                 val app = applicationContext as? MusicApp
-                title = app?.let { container ->
-                    runCatching { container.libraryRepository.songDao.findByKey(key) }.getOrNull()
-                }?.let { it.title.ifBlank { it.fileName } }.orEmpty()
+                title = app?.container?.let { container ->
+                    runCatching { container.libraryRepository.songDao.findByKey(key) }.getOrNull()?.let { song ->
+                        song.title.ifBlank { song.fileName }
+                    }
+                }.orEmpty()
             }
             val tile = qsTile ?: return@runCatching
             tile.label = getString(R.string.tile_label)

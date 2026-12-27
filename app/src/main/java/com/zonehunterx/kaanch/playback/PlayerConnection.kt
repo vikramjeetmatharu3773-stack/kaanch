@@ -49,6 +49,8 @@ class PlayerConnection(
     internal var windowBase: Int = 0
     private var pollTick = 0
     private var pendingPlay: PendingPlay? = null
+    private var sleepTimerJob: Job? = null
+    private var abState = AbRepeatState()
 
     private val playerListener = object : Player.Listener {
         override fun onEvents(player: Player, events: Player.Events) {
@@ -103,8 +105,13 @@ class PlayerConnection(
         ticker = scope.launch {
             while (controller != null) {
                 syncFromController()
+                if (abState.enabled) {
+                    AbRepeatLogic.jumpTarget(_state.value.positionMs, abState)?.let { target ->
+                        controller?.seekTo(target)
+                    }
+                }
                 pollTick++
-                if (pollTick % 4 == 0) this.pollServiceState()
+                if (pollTick % 4 == 0) this@PlayerConnection.pollServiceState()
                 if (pollTick % 4 == 0) persistStateAsync()
                 delay(250L)
             }
@@ -228,6 +235,45 @@ class PlayerConnection(
     fun skipPrevious() {
         val c = controller ?: return
         if (_state.value.positionMs > 3000L) c.seekTo(0L) else c.seekToPreviousMediaItem()
+    }
+
+    // ---- Sleep timer ----
+
+    fun startSleepTimer(minutes: Int, fadeMs: Long) {
+        cancelSleepTimer()
+        val c = controller ?: return
+        sleepTimerJob = scope.launch {
+            var remaining = minutes * 60_000L
+            while (remaining > 0L && controller != null) {
+                delay(1000L)
+                remaining -= 1000L
+            }
+            if (controller != null) {
+                c.pause()
+            }
+            sleepTimerJob = null
+        }
+    }
+
+    fun setSleepEndOfSong() {
+        cancelSleepTimer()
+        // End-of-song is handled by the service ticker via onTrackChanged.
+    }
+
+    fun setSleepEndOfQueue() {
+        cancelSleepTimer()
+        // End-of-queue is handled by the service ticker via STATE_ENDED.
+    }
+
+    fun cancelSleepTimer() {
+        sleepTimerJob?.cancel()
+        sleepTimerJob = null
+    }
+
+    // ---- A-B repeat ----
+
+    fun setAbRepeat(aMs: Long?, bMs: Long?, enabled: Boolean) {
+        abState = AbRepeatState(aMs = aMs, bMs = bMs, enabled = enabled)
     }
 
     fun cycleRepeat() {

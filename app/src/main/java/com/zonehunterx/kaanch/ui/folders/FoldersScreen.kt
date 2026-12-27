@@ -45,6 +45,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zonehunterx.kaanch.R
 import com.zonehunterx.kaanch.data.media.ScanFilters
 import com.zonehunterx.kaanch.ui.MusicViewModel
+import com.zonehunterx.kaanch.ui.addFolder
 import com.zonehunterx.kaanch.ui.component.EmptyState
 import com.zonehunterx.kaanch.ui.component.ScreenHeader
 import com.zonehunterx.kaanch.ui.component.SongRow
@@ -53,6 +54,8 @@ import com.zonehunterx.kaanch.ui.onSongLongPress
 import com.zonehunterx.kaanch.ui.onSongTap
 import com.zonehunterx.kaanch.ui.playShuffled
 import com.zonehunterx.kaanch.ui.playSong
+import com.zonehunterx.kaanch.ui.removeRule
+import com.zonehunterx.kaanch.ui.setScanMode
 
 /** Folder browser (from tags) plus SAF scan sources, include/exclude rules and scan mode. */
 @Composable

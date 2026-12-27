@@ -55,9 +55,9 @@ import com.zonehunterx.kaanch.ui.component.EmptyState
 import com.zonehunterx.kaanch.ui.component.ReorderableColumn
 import com.zonehunterx.kaanch.ui.component.ScreenHeader
 import com.zonehunterx.kaanch.ui.component.SongCollection
-import com.zonehunterx.kaanch.ui.component.onRowSwipe
-import com.zonehunterx.kaanch.ui.component.onSongLongPress
-import com.zonehunterx.kaanch.ui.component.onSongTap
+import com.zonehunterx.kaanch.ui.onRowSwipe
+import com.zonehunterx.kaanch.ui.onSongLongPress
+import com.zonehunterx.kaanch.ui.onSongTap
 import com.zonehunterx.kaanch.ui.duplicatePlaylist
 import com.zonehunterx.kaanch.ui.exportM3u
 import com.zonehunterx.kaanch.ui.playShuffled
@@ -115,7 +115,7 @@ fun PlaylistScreen(
         }
         return
     }
-    val current = playlist
+    val current = playlist ?: return
     val songByKey = remember(songs) { songs.associateBy { it.key } }
     val editKeys: (List<String>) -> Unit = remember { { keys -> vm.clearSelection(); onEditTags(keys) } }
 

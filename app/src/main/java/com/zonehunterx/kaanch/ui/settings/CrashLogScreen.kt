@@ -44,7 +44,7 @@ fun CrashLogScreen(vm: MusicViewModel, onBack: () -> Unit) {
     var tick by remember { mutableIntStateOf(0) }
     var confirmClear by remember { mutableStateOf(false) }
     val log by produceState(initialValue = null as String?, tick) {
-        value = withContext(AppDispatchers.IO) { CrashLog.read() }
+        value = withContext(AppDispatchers.io) { CrashLog.read() }
     }
     Column(modifier = Modifier.fillMaxSize()) {
         ScreenHeader(title = stringResource(R.string.crash_log_title), onBack = onBack)
@@ -58,7 +58,7 @@ fun CrashLogScreen(vm: MusicViewModel, onBack: () -> Unit) {
             OutlinedButton(
                 onClick = {
                     scope.launch {
-                        val intent = withContext(AppDispatchers.IO) { CrashLog.shareIntent(context) }
+                        val intent = withContext(AppDispatchers.io) { CrashLog.shareIntent(context) }
                         if (intent == null) {
                             vm.notify(R.string.crash_log_empty)
                         } else {
@@ -122,7 +122,7 @@ fun CrashLogScreen(vm: MusicViewModel, onBack: () -> Unit) {
             onConfirm = {
                 confirmClear = false
                 scope.launch {
-                    withContext(AppDispatchers.IO) { runCatching { CrashLog.clear() } }
+                    withContext(AppDispatchers.io) { runCatching { CrashLog.clear() } }
                     tick++
                     vm.notify(R.string.msg_crash_log_cleared)
                 }

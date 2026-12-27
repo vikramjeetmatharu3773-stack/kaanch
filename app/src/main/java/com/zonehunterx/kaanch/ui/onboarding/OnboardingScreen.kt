@@ -48,6 +48,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zonehunterx.kaanch.R
 import com.zonehunterx.kaanch.core.Permissions
 import com.zonehunterx.kaanch.ui.MusicViewModel
+import com.zonehunterx.kaanch.ui.addFolder
+import com.zonehunterx.kaanch.ui.scanNow
 import com.zonehunterx.kaanch.ui.glass.GlassSurface
 import com.zonehunterx.kaanch.ui.theme.MusicColors
 import com.zonehunterx.kaanch.ui.theme.musicTypography

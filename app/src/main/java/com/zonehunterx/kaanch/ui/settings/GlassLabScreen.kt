@@ -42,6 +42,7 @@ import com.zonehunterx.kaanch.data.prefs.GlassPreset
 import com.zonehunterx.kaanch.data.prefs.SettingsSpec
 import com.zonehunterx.kaanch.ui.MusicViewModel
 import com.zonehunterx.kaanch.ui.component.ScreenHeader
+import com.zonehunterx.kaanch.ui.shareTextFile
 import com.zonehunterx.kaanch.ui.component.TextInputDialog
 import com.zonehunterx.kaanch.ui.glass.GlassSurface
 import com.zonehunterx.kaanch.ui.glass.rememberGlassTier

@@ -15,7 +15,6 @@ import androidx.glance.layout.Box
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
-import androidx.glance.layout.defaultWeight
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.padding
@@ -44,7 +43,7 @@ private fun SquareWidgetContent(snapshot: WidgetSnapshot) {
         ) {
             if (snapshot.hasSong) {
                 Box(
-                    modifier = GlanceModifier.fillMaxWidth().defaultWeight(),
+                    modifier = GlanceModifier.fillMaxWidth(),
                     contentAlignment = Alignment.Center
                 ) {
                     WidgetArtwork(snapshot = snapshot, sizeDp = 112)
@@ -86,7 +85,7 @@ private fun SquareWidgetContent(snapshot: WidgetSnapshot) {
                 }
             } else {
                 Box(
-                    modifier = GlanceModifier.fillMaxWidth().defaultWeight(),
+                    modifier = GlanceModifier.fillMaxWidth(),
                     contentAlignment = Alignment.Center
                 ) {
                     WidgetArtwork(snapshot = snapshot, sizeDp = 112)

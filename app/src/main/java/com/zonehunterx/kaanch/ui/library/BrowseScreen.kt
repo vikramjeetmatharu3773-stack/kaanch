@@ -53,7 +53,7 @@ fun BrowseScreen(vm: MusicViewModel, field: String, onOpenGroup: (String, String
         } else {
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp, bottom = 120.dp),
+                contentPadding = PaddingValues(12.dp, 4.dp, 12.dp, 120.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
                 items(groups, key = { it.first }) { pair ->

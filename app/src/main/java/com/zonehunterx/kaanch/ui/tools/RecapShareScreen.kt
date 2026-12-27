@@ -143,13 +143,13 @@ fun RecapShareScreen(vm: MusicViewModel, onBack: () -> Unit) {
         (events.map { e -> cal.timeInMillis = e.startedAt; cal.get(Calendar.YEAR) } + currentYear).distinct().sortedDescending()
     }
     val summary by produceState<StatsSummary?>(initialValue = null, events, selectedYear) {
-        value = withContext(AppDispatchers.Default) {
+        value = withContext(AppDispatchers.default) {
             runCatching { vm.statsRepo.summary(year = selectedYear) }.getOrNull()
         }
     }
     val preview by produceState<RecapPreview?>(initialValue = null, summary, selectedYear) {
         val data = summary
-        value = if (data == null) null else withContext(AppDispatchers.IO) {
+        value = if (data == null) null else withContext(AppDispatchers.io) {
             val file = RecapRenderer.write(context, selectedYear, data)
             val bitmap = file?.let { runCatching { BitmapFactory.decodeFile(it.absolutePath) }.getOrNull() }
             RecapPreview(selectedYear, bitmap, file)
@@ -203,7 +203,7 @@ fun RecapShareScreen(vm: MusicViewModel, onBack: () -> Unit) {
                     val file = shown?.file ?: return@Button
                     scope.launch {
                         runCatching {
-                            withContext(AppDispatchers.IO) {
+                            withContext(AppDispatchers.io) {
                                 val uri: Uri = FileProvider.getUriForFile(context, "${context.packageName}.files", file)
                                 val send = Intent(Intent.ACTION_SEND).apply {
                                     type = "image/png"

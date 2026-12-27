@@ -14,7 +14,6 @@ import com.zonehunterx.kaanch.playback.addToQueue
 import com.zonehunterx.kaanch.playback.clearQueue
 import com.zonehunterx.kaanch.playback.playInOrder
 import com.zonehunterx.kaanch.playback.playNext
-import com.zonehunterx.kaanch.playback.playQueue
 import com.zonehunterx.kaanch.playback.playShuffled
 import com.zonehunterx.kaanch.ui.component.RowSwipeKind
 import kotlinx.coroutines.launch
@@ -29,7 +28,7 @@ fun MusicViewModel.cancelScan() = library.cancelScan()
 
 fun MusicViewModel.addFolder(uri: String, include: Boolean = true) {
     scope.launch {
-        runCatching { withContext(AppDispatchers.IO) { library.addFolderRule(uri, include) } }
+        runCatching { withContext(AppDispatchers.io) { library.addFolderRule(uri, include) } }
             .onSuccess {
                 notify(R.string.msg_folder_added)
                 if (settings.value.str("scan.mode") == "folders") library.triggerScan()
@@ -41,7 +40,7 @@ fun MusicViewModel.addFolder(uri: String, include: Boolean = true) {
 fun MusicViewModel.addIncludeAndExclude(includeUri: String?, excludeUri: String?) {
     scope.launch {
         runCatching {
-            withContext(AppDispatchers.IO) {
+            withContext(AppDispatchers.io) {
                 if (!includeUri.isNullOrBlank()) library.addFolderRule(includeUri, true)
                 if (!excludeUri.isNullOrBlank()) library.addFolderRule(excludeUri, false)
             }
@@ -52,7 +51,7 @@ fun MusicViewModel.addIncludeAndExclude(includeUri: String?, excludeUri: String?
 fun MusicViewModel.removeRule(ruleId: Long, uri: String) {
     scope.launch {
         runCatching {
-            withContext(AppDispatchers.IO) {
+            withContext(AppDispatchers.io) {
                 library.rules.value.firstOrNull { it.id == ruleId }?.let { library.removeFolderRule(it) }
             }
         }.onSuccess { notify(R.string.msg_folder_removed) }
@@ -77,7 +76,7 @@ fun MusicViewModel.shareSongs(context: Context, songs: List<SongEntity>) {
 }
 
 suspend fun MusicViewModel.deleteSongs(songs: List<SongEntity>): DeleteResult {
-    val result = withContext(AppDispatchers.IO) { FileActions.delete(app, songs) }
+    val result = withContext(AppDispatchers.io) { FileActions.delete(app, songs) }
     if (result is DeleteResult.Failed) notify(R.string.msg_delete_failed)
     return result
 }
@@ -100,7 +99,7 @@ fun MusicViewModel.setRingtone(song: SongEntity) {
         return
     }
     scope.launch {
-        val ok = withContext(AppDispatchers.IO) { FileActions.setAsRingtone(app, song) }
+        val ok = withContext(AppDispatchers.io) { FileActions.setAsRingtone(app, song) }
         notify(if (ok) R.string.msg_ringtone_set else R.string.msg_ringtone_failed)
     }
 }
@@ -108,7 +107,7 @@ fun MusicViewModel.setRingtone(song: SongEntity) {
 /** Writes text to cacheDir/exports and opens the system share sheet through the app FileProvider. */
 fun MusicViewModel.shareTextFile(fileName: String, mime: String, text: String, title: String? = null) {
     scope.launch {
-        val uri = withContext(AppDispatchers.IO) {
+        val uri = withContext(AppDispatchers.io) {
             runCatching {
                 val dir = File(app.cacheDir, "exports").apply { mkdirs() }
                 val file = File(dir, fileName)

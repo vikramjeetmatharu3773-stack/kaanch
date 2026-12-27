@@ -14,7 +14,6 @@ import com.zonehunterx.kaanch.playback.addToQueue
 import com.zonehunterx.kaanch.playback.clearQueue
 import com.zonehunterx.kaanch.playback.playInOrder
 import com.zonehunterx.kaanch.playback.playNext
-import com.zonehunterx.kaanch.playback.playQueue
 import com.zonehunterx.kaanch.playback.playShuffled
 import com.zonehunterx.kaanch.ui.component.RowSwipeKind
 import kotlinx.coroutines.launch
@@ -50,7 +49,7 @@ fun MusicViewModel.createSmartPlaylist(name: String, rules: SmartRules = SmartRu
 fun MusicViewModel.addToPlaylist(playlistId: Long, keys: List<String>) {
     if (keys.isEmpty()) return
     scope.launch {
-        runCatching { withContext(AppDispatchers.IO) { playlistsRepo.addSongs(playlistId, keys) } }
+        runCatching { withContext(AppDispatchers.io) { playlistsRepo.addSongs(playlistId, keys) } }
             .onSuccess { notify(R.string.msg_added_to_playlist) }
             .onFailure { notify(R.string.msg_action_failed) }
     }
@@ -63,7 +62,7 @@ fun MusicViewModel.addSelectionToPlaylist(playlistId: Long) {
 fun MusicViewModel.addKeysToTag(tagId: Long, keys: List<String>) {
     if (keys.isEmpty()) return
     scope.launch {
-        runCatching { withContext(AppDispatchers.IO) { library.addTagToSongs(tagId, keys) } }
+        runCatching { withContext(AppDispatchers.io) { library.addTagToSongs(tagId, keys) } }
             .onSuccess { notify(R.string.msg_tag_added) }
             .onFailure { notify(R.string.msg_action_failed) }
     }
@@ -73,7 +72,7 @@ fun MusicViewModel.addKeysToFavorites(keys: List<String>) {
     if (keys.isEmpty()) return
     scope.launch {
         runCatching {
-            withContext(AppDispatchers.IO) { keys.forEach { library.setFavorite(it, true) } }
+            withContext(AppDispatchers.io) { keys.forEach { library.setFavorite(it, true) } }
         }.onSuccess { notify(R.string.msg_added_favorite) }.onFailure { notify(R.string.msg_action_failed) }
     }
 }
@@ -82,7 +81,7 @@ fun MusicViewModel.createTag(name: String, keys: List<String>) {
     if (name.isBlank() || keys.isEmpty()) return
     scope.launch {
         runCatching {
-            withContext(AppDispatchers.IO) {
+            withContext(AppDispatchers.io) {
                 val id = library.createTag(name.trim())
                 library.addTagToSongs(id, keys)
             }
@@ -91,19 +90,19 @@ fun MusicViewModel.createTag(name: String, keys: List<String>) {
 }
 
 fun MusicViewModel.removeSongFromTag(songKey: String, tagId: Long) {
-    scope.launch { runCatching { withContext(AppDispatchers.IO) { library.removeTagFromSong(songKey, tagId) } } }
+    scope.launch { runCatching { withContext(AppDispatchers.io) { library.removeTagFromSong(songKey, tagId) } } }
 }
 
 fun MusicViewModel.deleteTag(tagId: Long) {
     scope.launch {
-        runCatching { withContext(AppDispatchers.IO) { library.deleteTag(tagId) } }
+        runCatching { withContext(AppDispatchers.io) { library.deleteTag(tagId) } }
             .onSuccess { notify(R.string.msg_tag_deleted) }
     }
 }
 
 fun MusicViewModel.importM3u(uri: Uri) {
     scope.launch {
-        runCatching { withContext(AppDispatchers.IO) { playlistsRepo.importM3u(uri) } }
+        runCatching { withContext(AppDispatchers.io) { playlistsRepo.importM3u(uri) } }
             .onSuccess { result ->
                 if (result != null) {
                     notify(R.string.msg_playlist_imported)
@@ -116,7 +115,7 @@ fun MusicViewModel.importM3u(uri: Uri) {
 
 fun MusicViewModel.removeFromPlaylist(playlistId: Long, songKey: String) {
     scope.launch {
-        runCatching { withContext(AppDispatchers.IO) { playlistsRepo.removeSong(playlistId, songKey) } }
+        runCatching { withContext(AppDispatchers.io) { playlistsRepo.removeSong(playlistId, songKey) } }
             .onSuccess { notify(R.string.msg_removed_from_playlist) }
             .onFailure { notify(R.string.msg_action_failed) }
     }
@@ -124,14 +123,14 @@ fun MusicViewModel.removeFromPlaylist(playlistId: Long, songKey: String) {
 
 fun MusicViewModel.reorderPlaylist(playlistId: Long, newOrder: List<String>) {
     scope.launch {
-        runCatching { withContext(AppDispatchers.IO) { playlistsRepo.replaceItems(playlistId, newOrder) } }
+        runCatching { withContext(AppDispatchers.io) { playlistsRepo.replaceItems(playlistId, newOrder) } }
             .onFailure { notify(R.string.msg_action_failed) }
     }
 }
 
 fun MusicViewModel.exportM3u(playlistId: Long, name: String) {
     scope.launch {
-        val text = runCatching { withContext(AppDispatchers.IO) { playlistsRepo.exportM3u(playlistId) } }.getOrNull()
+        val text = runCatching { withContext(AppDispatchers.io) { playlistsRepo.exportM3u(playlistId) } }.getOrNull()
         if (text.isNullOrBlank()) notify(R.string.msg_action_failed)
         else {
             val safe = name.ifBlank { "playlist" }.replace(Regex("[^A-Za-z0-9._-]+"), "_").trim('_').ifBlank { "playlist" }
@@ -143,7 +142,7 @@ fun MusicViewModel.exportM3u(playlistId: Long, name: String) {
 fun MusicViewModel.renamePlaylist(id: Long, name: String) {
     if (name.isBlank()) return
     scope.launch {
-        runCatching { withContext(AppDispatchers.IO) { playlistsRepo.renamePlaylist(id, name.trim()) } }
+        runCatching { withContext(AppDispatchers.io) { playlistsRepo.renamePlaylist(id, name.trim()) } }
             .onSuccess { notify(R.string.msg_playlist_renamed) }
             .onFailure { notify(R.string.msg_action_failed) }
     }
@@ -151,14 +150,14 @@ fun MusicViewModel.renamePlaylist(id: Long, name: String) {
 
 fun MusicViewModel.duplicatePlaylist(id: Long, then: (Long) -> Unit = {}) {
     scope.launch {
-        val newId = runCatching { withContext(AppDispatchers.IO) { playlistsRepo.duplicatePlaylist(id) } }.getOrNull()
+        val newId = runCatching { withContext(AppDispatchers.io) { playlistsRepo.duplicatePlaylist(id) } }.getOrNull()
         if (newId != null) { notify(R.string.msg_playlist_duplicated); then(newId) } else notify(R.string.msg_action_failed)
     }
 }
 
 fun MusicViewModel.deletePlaylist(id: Long, then: () -> Unit = {}) {
     scope.launch {
-        runCatching { withContext(AppDispatchers.IO) { playlistsRepo.deletePlaylist(id) } }
+        runCatching { withContext(AppDispatchers.io) { playlistsRepo.deletePlaylist(id) } }
             .onSuccess { notify(R.string.msg_playlist_deleted); then() }
             .onFailure { notify(R.string.msg_action_failed) }
     }
@@ -166,14 +165,14 @@ fun MusicViewModel.deletePlaylist(id: Long, then: () -> Unit = {}) {
 
 fun MusicViewModel.setPlaylistCover(id: Long, uri: String?) {
     scope.launch {
-        runCatching { withContext(AppDispatchers.IO) { playlistsRepo.setCover(id, uri) } }
+        runCatching { withContext(AppDispatchers.io) { playlistsRepo.setCover(id, uri) } }
             .onFailure { notify(R.string.msg_action_failed) }
     }
 }
 
 fun MusicViewModel.updateSmartRules(id: Long, rules: SmartRules) {
     scope.launch {
-        runCatching { withContext(AppDispatchers.IO) { playlistsRepo.updateSmartRules(id, rules) } }
+        runCatching { withContext(AppDispatchers.io) { playlistsRepo.updateSmartRules(id, rules) } }
             .onSuccess { notify(R.string.msg_saved) }
             .onFailure { notify(R.string.msg_action_failed) }
     }

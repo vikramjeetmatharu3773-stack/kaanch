@@ -19,7 +19,7 @@ import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.PlaylistAdd
 import androidx.compose.material.icons.rounded.QueueMusic
 import androidx.compose.material.icons.rounded.QueuePlayNext
-import androidx.compose.material.icons.rounded.Ringtone
+import androidx.compose.material.icons.rounded.Phone
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -39,6 +39,7 @@ import com.zonehunterx.kaanch.R
 import com.zonehunterx.kaanch.data.db.SongEntity
 import com.zonehunterx.kaanch.ui.MusicViewModel
 import com.zonehunterx.kaanch.ui.PlaylistPickerDialog
+import com.zonehunterx.kaanch.ui.isFavorite
 import com.zonehunterx.kaanch.ui.addToPlaylist
 import com.zonehunterx.kaanch.ui.addToQueue
 import com.zonehunterx.kaanch.ui.playNext
@@ -93,7 +94,7 @@ fun SongActionsSheet(
                 onDismiss()
             }
             MenuRow(R.string.action_share, Icons.Rounded.Share) { vm.shareSongs(context, listOf(song)); onDismiss() }
-            MenuRow(R.string.action_set_ringtone, Icons.Rounded.Ringtone) { vm.setRingtone(song); onDismiss() }
+            MenuRow(R.string.action_set_ringtone, Icons.Rounded.Phone) { vm.setRingtone(song); onDismiss() }
             MenuRow(R.string.action_edit_tags, Icons.Rounded.Edit) { onDismiss(); onEditTags() }
             MenuRow(R.string.action_edit_lyrics, Icons.Rounded.Lyrics) { onDismiss(); onEditLyrics() }
             if (onOpenAlbum != null && song.album.isNotBlank()) {

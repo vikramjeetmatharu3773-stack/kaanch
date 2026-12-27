@@ -53,7 +53,7 @@ import java.io.ByteArrayOutputStream
 
 private const val MAX_COVER_BYTES = 5 * 1024 * 1024
 
-private suspend fun readCoverBytes(context: android.content.Context, uri: Uri): ByteArray? = withContext(AppDispatchers.IO) {
+private suspend fun readCoverBytes(context: android.content.Context, uri: Uri): ByteArray? = withContext(AppDispatchers.io) {
     runCatching {
         context.contentResolver.openInputStream(uri)?.use { input ->
             val out = ByteArrayOutputStream()
@@ -143,7 +143,7 @@ fun TagEditorScreen(vm: MusicViewModel, rawKeys: String?, onBack: () -> Unit) {
 
     val preview by produceState<ImageBitmap?>(initialValue = null, form.coverBytes) {
         val bytes = form.coverBytes
-        value = if (bytes == null) null else withContext(AppDispatchers.IO) {
+        value = if (bytes == null) null else withContext(AppDispatchers.io) {
             runCatching { BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap() }.getOrNull()
         }
     }

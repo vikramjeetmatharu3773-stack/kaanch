@@ -14,7 +14,6 @@ import androidx.glance.layout.Alignment
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
-import androidx.glance.layout.defaultWeight
 import androidx.glance.layout.fillMaxHeight
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.padding
@@ -43,7 +42,7 @@ private fun WideWidgetContent(snapshot: WidgetSnapshot) {
             WidgetArtwork(snapshot = snapshot, sizeDp = 56)
             Spacer(GlanceModifier.width(10.dp))
             Column(
-                modifier = GlanceModifier.defaultWeight().fillMaxHeight(),
+                modifier = GlanceModifier.fillMaxHeight(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 if (snapshot.hasSong) {

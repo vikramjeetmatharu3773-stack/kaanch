@@ -79,7 +79,7 @@ internal fun NavGraphBuilder.appDestinations(nav: AppNav) {
             onOpenSettings = { go("settings") },
             onOpenSongs = { go("songs") },
             onOpenLibrary = { go("library") },
-            onOpenPlaylist = nav.openPlaylist,
+            onOpenPlaylist = { id -> nav.openPlaylist(id) },
             onOpenGroup = { field, value -> nav.openGroup(field, value) },
             onOpenTag = { id -> nav.openTag(id) }
         )
@@ -100,7 +100,7 @@ internal fun NavGraphBuilder.appDestinations(nav: AppNav) {
             vm = vm,
             onOpenCollection = { kind -> go("collection/$kind") },
             onOpenBrowse = { field -> go("browse/$field") },
-            onOpenPlaylist = nav.openPlaylist,
+            onOpenPlaylist = { id -> nav.openPlaylist(id) },
             onOpenSmartEditor = { id -> go("smart_editor/$id") },
             onOpenTag = { id -> nav.openTag(id) },
             onOpenRoute = { target -> go(target) }
@@ -110,7 +110,7 @@ internal fun NavGraphBuilder.appDestinations(nav: AppNav) {
         SearchScreen(
             vm = vm,
             onBack = back,
-            onOpenPlaylist = nav.openPlaylist,
+            onOpenPlaylist = { id -> nav.openPlaylist(id) },
             onEditTags = nav.editTags,
             onEditLyrics = nav.editLyrics,
             onOpenAlbum = nav.openAlbum,
@@ -204,7 +204,7 @@ internal fun NavGraphBuilder.appDestinations(nav: AppNav) {
             playlistId = entry.arguments?.getLong("id") ?: 0L,
             onBack = back,
             onOpenSmartEditor = { id -> go("smart_editor/$id") },
-            onOpenPlaylist = nav.openPlaylist,
+            onOpenPlaylist = { id -> nav.openPlaylist(id) },
             onEditTags = nav.editTags,
             onEditLyrics = nav.editLyrics,
             onOpenAlbum = nav.openAlbum,

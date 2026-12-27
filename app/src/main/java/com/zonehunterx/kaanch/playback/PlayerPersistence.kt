@@ -15,8 +15,8 @@ internal fun PlayerConnection.restoreLocalQueue() {
         val snap = withContext(AppDispatchers.io) { runCatching { qs.loadSnapshot() }.getOrNull() } ?: return@launch
         if (snap.keys.isEmpty()) return@launch
         val c = controller ?: return@launch
-        val windowStart = if (snap.index >= WINDOW) snap.index else 0
-        val window = snap.keys.drop(windowStart).take(WINDOW)
+        val windowStart = if (snap.index >= PlayerConstants.WINDOW) snap.index else 0
+        val window = snap.keys.drop(windowStart).take(PlayerConstants.WINDOW)
         val count = c.mediaItemCount
         val same = count > 0 && count == window.size &&
             (0 until count).all { c.getMediaItemAt(it).mediaId == window[it] }
@@ -25,7 +25,7 @@ internal fun PlayerConnection.restoreLocalQueue() {
             baseOrder = snap.keys
             windowBase = if (same) windowStart else 0
             loadedCursor = count
-            _state.value = _state.value.copy(shuffleMode = snap.shuffle)
+            _state.value = _state.value.copy(shuffleMode = if (snap.shuffle) "tracks" else "off")
             syncFromController()
         }
     }
@@ -42,7 +42,7 @@ internal fun PlayerConnection.persistStateAsync() {
     scope.launch {
         runCatching {
             val restore = withContext(AppDispatchers.io) { settingsStore.current().bool("play.restoreQueue") }
-            if (restore) withContext(AppDispatchers.io) { qs.saveState(index, position, shuffle, repeat) }
+            if (restore) withContext(AppDispatchers.io) { qs.saveState(index, position, shuffle != "off", repeat) }
         }.onFailure { CrashLog.log("PlayerConnection", "Save state failed", it) }
     }
 }
@@ -63,9 +63,9 @@ internal fun PlayerConnection.persistQueueAsync(
                 if (!restore) return@withContext
                 if (ordered.isNotEmpty() && (shuffle == "off" || windowBase == 0)) {
                     qs.saveQueue(ordered)
-                    qs.saveState(index, positionMs, shuffle, repeat)
+                    qs.saveState(index, positionMs, shuffle != "off", repeat)
                 } else {
-                    qs.saveState(index, positionMs, shuffle, repeat)
+                    qs.saveState(index, positionMs, shuffle != "off", repeat)
                 }
             }
         }.onFailure { CrashLog.log("PlayerConnection", "Save queue failed", it) }

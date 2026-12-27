@@ -34,6 +34,7 @@ import com.zonehunterx.kaanch.core.AppLocale
 import com.zonehunterx.kaanch.core.Permissions
 import com.zonehunterx.kaanch.ui.AppNavHost
 import com.zonehunterx.kaanch.ui.MusicViewModel
+import com.zonehunterx.kaanch.ui.scanNow
 import com.zonehunterx.kaanch.ui.theme.MusicTheme
 import kotlinx.coroutines.flow.first
 

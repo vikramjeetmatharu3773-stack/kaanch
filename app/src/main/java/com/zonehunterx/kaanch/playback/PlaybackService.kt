@@ -19,7 +19,6 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.audio.AudioSink
 import androidx.media3.exoplayer.audio.DefaultAudioSink
 import androidx.media3.session.MediaLibraryService
-import androidx.media3.session.MediaLibrarySession
 import androidx.media3.session.MediaSession
 import com.zonehunterx.kaanch.MainActivity
 import com.zonehunterx.kaanch.MusicApp
@@ -50,7 +49,7 @@ class PlaybackService : MediaLibraryService() {
         private set
     private lateinit var renderersFactory: DefaultRenderersFactory
     private lateinit var fadingPlayer: FadingPlayer
-    lateinit var session: MediaLibrarySession
+    lateinit var session: MediaLibraryService.MediaLibrarySession
         private set
     lateinit var libraryTree: LibraryTree
         private set
@@ -273,7 +272,7 @@ class PlaybackService : MediaLibraryService() {
         runCatching { exo.seekToPreviousMediaItem() }
     }
 
-    override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? = session
+    override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaLibraryService.MediaLibrarySession? = session
 
     override fun onTaskRemoved(rootIntent: Intent?) {
         if (settings.bool("play.stopOnAppSwipe")) {

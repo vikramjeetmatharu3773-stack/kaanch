@@ -37,17 +37,18 @@ import com.zonehunterx.kaanch.R
 import com.zonehunterx.kaanch.data.db.SongEntity
 import com.zonehunterx.kaanch.data.repo.SongSort
 import com.zonehunterx.kaanch.ui.MusicViewModel
+import com.zonehunterx.kaanch.ui.DeleteConfirmDialog
 import com.zonehunterx.kaanch.ui.SelectionActionsBar
-import com.zonehunterx.kaanch.ui.component.DeleteConfirmDialog
 import com.zonehunterx.kaanch.ui.component.EmptyState
 import com.zonehunterx.kaanch.ui.component.ScreenHeader
 import com.zonehunterx.kaanch.ui.component.SongCollection
 import com.zonehunterx.kaanch.ui.component.SongGridCell
 import com.zonehunterx.kaanch.ui.component.SortDialog
-import com.zonehunterx.kaanch.ui.component.onRowSwipe
-import com.zonehunterx.kaanch.ui.component.onSongLongPress
-import com.zonehunterx.kaanch.ui.component.onSongTap
 import com.zonehunterx.kaanch.ui.component.SongActionsSheet
+import com.zonehunterx.kaanch.ui.onRowSwipe
+import com.zonehunterx.kaanch.ui.onSongLongPress
+import com.zonehunterx.kaanch.ui.onSongTap
+import com.zonehunterx.kaanch.ui.scanNow
 
 /** All songs with sort, list/compact/grid views, fast scroll and multi-select. */
 @Composable

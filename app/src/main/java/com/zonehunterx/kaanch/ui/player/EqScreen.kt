@@ -229,7 +229,7 @@ fun EqScreen(vm: MusicViewModel, onBack: () -> Unit) {
                 Button(onClick = {
                     scope.launch {
                         runCatching {
-                            withContext(AppDispatchers.IO) { effects.saveCurrentForOutput(settings) }
+                            withContext(AppDispatchers.io) { effects.saveCurrentForOutput(settings) }
                         }.onSuccess {
                             tick++
                             vm.notify(R.string.eq_profile_saved)
@@ -240,7 +240,7 @@ fun EqScreen(vm: MusicViewModel, onBack: () -> Unit) {
                     onClick = {
                         scope.launch {
                             runCatching {
-                                withContext(AppDispatchers.IO) { effects.deleteProfile(currentRoute) }
+                                withContext(AppDispatchers.io) { effects.deleteProfile(currentRoute) }
                             }.onSuccess {
                                 tick++
                                 vm.notify(R.string.eq_profile_deleted)

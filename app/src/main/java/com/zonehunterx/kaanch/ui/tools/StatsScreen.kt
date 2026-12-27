@@ -69,7 +69,7 @@ fun StatsScreen(vm: MusicViewModel, onBack: () -> Unit) {
         (events.map { e -> cal.timeInMillis = e.startedAt; cal.get(Calendar.YEAR) } + currentYear).distinct().sortedDescending()
     }
     val summary by produceState<StatsSummary?>(initialValue = null, events, selectedYear) {
-        value = withContext(AppDispatchers.Default) {
+        value = withContext(AppDispatchers.default) {
             runCatching { vm.statsRepo.summary(year = selectedYear) }.getOrNull()
         }
     }

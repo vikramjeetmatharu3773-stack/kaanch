@@ -42,7 +42,7 @@ class OutputProfiles(private val context: Context, private val settingsStore: Se
         }
     }.onFailure { CrashLog.log("OutputProfiles", "route detection failed", it) }.getOrDefault("speaker")
 
-    fun loadAll(): Map<String, AudioProfile> {
+    suspend fun loadAll(): Map<String, AudioProfile> {
         val raw = readRaw() ?: return emptyMap()
         return runCatching { json.decodeFromString<Map<String, AudioProfile>>(raw) }.getOrDefault(emptyMap())
     }

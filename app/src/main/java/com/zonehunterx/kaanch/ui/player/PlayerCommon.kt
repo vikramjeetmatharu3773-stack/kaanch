@@ -16,6 +16,7 @@ import androidx.media3.common.Player
 import com.zonehunterx.kaanch.R
 import com.zonehunterx.kaanch.playback.PlayerConnection
 import com.zonehunterx.kaanch.playback.PlayerUiState
+import com.zonehunterx.kaanch.playback.cycleShuffle
 
 /** Shuffle cycles off -> track shuffle -> album shuffle. */
 @Composable
