@@ -59,14 +59,14 @@ fun rememberColorScheme(settings: Settings, artwork: ArtworkPalette?, dark: Bool
         if (source != "wallpaper") null else {
             runCatching {
                 val wm = WallpaperManager.getInstance(context)
-                val colors = wm.getWallpaperColors(if (dark) WallpaperManager.FLAG_SYSTEM else WallpaperManager.FLAG_SYSTEM)
-                colors?.primaryColor ?: colors?.secondaryColor
-            }.onFailure { CrashLog.log("Theme", "Wallpaper colour unavailable", it) }.getOrNull()?.let { intColor ->
+                wm.getWallpaperColors(if (dark) WallpaperManager.FLAG_SYSTEM else WallpaperManager.FLAG_SYSTEM)
+            }.onFailure { CrashLog.log("Theme", "Wallpaper colour unavailable", it) }.getOrNull()?.let { colors ->
+                val color = colors?.primaryColor ?: colors?.secondaryColor ?: return@let null
                 Color(
-                    red = ((intColor shr 16) and 0xFF).toFloat() / 255f,
-                    green = ((intColor shr 8) and 0xFF).toFloat() / 255f,
-                    blue = (intColor and 0xFF).toFloat() / 255f,
-                    alpha = ((intColor ushr 24) and 0xFF).toFloat() / 255f
+                    red = ((color shr 16) and 0xFF).toFloat() / 255f,
+                    green = ((color shr 8) and 0xFF).toFloat() / 255f,
+                    blue = (color and 0xFF).toFloat() / 255f,
+                    alpha = ((color ushr 24) and 0xFF).toFloat() / 255f
                 )
             }
         }
