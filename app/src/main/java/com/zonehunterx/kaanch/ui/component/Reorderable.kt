@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -38,7 +39,7 @@ fun <T> ReorderableColumn(
     val swapPx = with(density) { 44.dp.toPx() }
     var draggingKey by remember { mutableStateOf<Any?>(null) }
     Column(modifier = modifier) {
-        items.forEachIndexed { index, item ->
+        items(items, indexed = true) { index, item ->
             val k = key(item)
             val dragging = draggingKey == k
             val currentIndex by rememberUpdatedState(index)
@@ -85,8 +86,9 @@ fun <T> ReorderableColumn(
                     .onSizeChanged { rowHeight = it.height.toFloat() }
                     .zIndex(if (dragging) 2f else 0f)
                     .graphicsLayer { translationY = if (dragging) accumulated else 0f }
-            ) { }
-            content(item, index, handle, dragging)
+            ) {
+                content(this@Column, item, index, handle, dragging)
+            }
         }
     }
 }
