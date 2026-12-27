@@ -41,8 +41,6 @@ import com.zonehunterx.kaanch.ui.MusicViewModel
 import com.zonehunterx.kaanch.ui.PlaylistPickerDialog
 import com.zonehunterx.kaanch.ui.isFavorite
 import com.zonehunterx.kaanch.ui.addToPlaylist
-import com.zonehunterx.kaanch.ui.addToQueue
-import com.zonehunterx.kaanch.ui.playNext
 import com.zonehunterx.kaanch.ui.playSong
 import com.zonehunterx.kaanch.ui.setRingtone
 import com.zonehunterx.kaanch.ui.shareSongs
