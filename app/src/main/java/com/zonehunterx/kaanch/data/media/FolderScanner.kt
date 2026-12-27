@@ -126,7 +126,7 @@ class FolderScanner(private val context: Context, private val songDao: SongDao) 
             val duration = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull()
                 ?: return null
             if (duration <= 0) return null
-            fun meta(metaKey: String): String =
+            fun meta(metaKey: Int): String =
                 runCatching { retriever.extractMetadata(metaKey) }.getOrNull()?.trim().orEmpty()
 
             val title = meta(MediaMetadataRetriever.METADATA_KEY_TITLE).ifBlank { name.substringBeforeLast('.') }
