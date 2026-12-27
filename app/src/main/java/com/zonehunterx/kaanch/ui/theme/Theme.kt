@@ -57,12 +57,12 @@ fun rememberColorScheme(settings: Settings, artwork: ArtworkPalette?, dark: Bool
     val custom = parseHexColor(settings.str("theme.accent"))
     val wallpaper = remember(source, dark) {
         if (source != "wallpaper") null else {
-            val colorInt = runCatching {
+            val colorInt: Int? = runCatching {
                 val wm = WallpaperManager.getInstance(context)
                 val colors = wm.getWallpaperColors(if (dark) WallpaperManager.FLAG_SYSTEM else WallpaperManager.FLAG_SYSTEM)
                 colors?.primaryColor ?: colors?.secondaryColor
             }.onFailure { CrashLog.log("Theme", "Wallpaper colour unavailable", it) }.getOrNull()
-            colorInt?.let { Color(it.toLong()) }
+            colorInt?.let { Color(it) }
         }
     }
     val accent = when (source) {
