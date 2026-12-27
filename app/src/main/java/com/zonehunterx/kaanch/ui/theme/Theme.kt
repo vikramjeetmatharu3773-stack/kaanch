@@ -55,7 +55,7 @@ fun rememberColorScheme(settings: Settings, artwork: ArtworkPalette?, dark: Bool
     val mode = settings.str("theme.mode")
     val source = settings.str("theme.colorSource")
     val custom = parseHexColor(settings.str("theme.accent"))
-    val wallpaper = remember(source, dark) {
+    val wallpaper: Color? = remember(source, dark) {
         if (source != "wallpaper") null else {
             runCatching {
                 val wm = WallpaperManager.getInstance(context)
