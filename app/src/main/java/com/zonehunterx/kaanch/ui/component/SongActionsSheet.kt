@@ -85,8 +85,8 @@ fun SongActionsSheet(
                 modifier = Modifier.padding(horizontal = 8.dp)
             )
             Spacer(Modifier.height(10.dp))
-            MenuRow(R.string.action_play_next, Icons.Rounded.QueuePlayNext) { vm.playNext(listOf(song)); onDismiss() }
-            MenuRow(R.string.action_add_to_queue, Icons.Rounded.QueueMusic) { vm.addToQueue(listOf(song)); onDismiss() }
+            MenuRow(R.string.action_play_next, Icons.Rounded.QueuePlayNext) { vm.playNextSongs(listOf(song)); onDismiss() }
+            MenuRow(R.string.action_add_to_queue, Icons.Rounded.QueueMusic) { vm.addToQueueSongs(listOf(song)); onDismiss() }
             MenuRow(R.string.action_add_to_playlist, Icons.Rounded.PlaylistAdd) { showPlaylist = true }
             val fav = vm.isFavorite(song.key)
             MenuRow(if (fav) R.string.action_remove_favorite else R.string.action_favorite, if (fav) Icons.Rounded.FavoriteBorder else Icons.Rounded.Favorite) {

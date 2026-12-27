@@ -78,25 +78,25 @@ fun MusicViewModel.setLyricsOffset(key: String, offsetMs: Long) {
     scope.launch { runCatching { withContext(AppDispatchers.io) { library.setLyricsOffset(key, offsetMs) } } }
 }
 
-fun MusicViewModel.addToQueue(songs: List<SongEntity>) {
+fun MusicViewModel.addToQueueSongs(songs: List<SongEntity>) {
     if (songs.isEmpty()) return
     playerConnection.addToQueue(songs.map { it.key })
     notify(R.string.msg_added_to_queue)
 }
 
-fun MusicViewModel.addToQueue(keys: List<String>) {
+fun MusicViewModel.addToQueueKeys(keys: List<String>) {
     if (keys.isEmpty()) return
     playerConnection.addToQueue(keys)
     notify(R.string.msg_added_to_queue)
 }
 
-fun MusicViewModel.playNext(songs: List<SongEntity>) {
+fun MusicViewModel.playNextSongs(songs: List<SongEntity>) {
     if (songs.isEmpty()) return
     playerConnection.playNext(songs.map { it.key })
     notify(R.string.msg_added_play_next)
 }
 
-fun MusicViewModel.playNext(keys: List<String>) {
+fun MusicViewModel.playNextKeys(keys: List<String>) {
     if (keys.isEmpty()) return
     playerConnection.playNext(keys)
     notify(R.string.msg_added_play_next)

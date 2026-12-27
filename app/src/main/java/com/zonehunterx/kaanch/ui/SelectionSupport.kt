@@ -217,7 +217,7 @@ fun SelectionActionsBar(
             }
         },
         onQueue = {
-            vm.addToQueue(chosen)
+            vm.addToQueueSongs(chosen)
             vm.clearSelection()
         },
         onPlaylist = { showPlaylist = true },
