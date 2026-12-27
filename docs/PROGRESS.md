@@ -3,8 +3,8 @@
 **Package:** `com.zonehunterx.kaanch`  
 **User-visible name:** Music  
 **Internal/theme:** `Theme.Kaanch`  
-**Status:** All source written, not yet compiled via CI.  
-**Last commit pushed:** `7e31281` (everything below is uncommitted until the final push).
+**Status:** All source written, being compiled via CI. Last run: 52076008268 (commit 49ab065) — pending.  
+**Last commit pushed:** `49ab065` — fixes remaining compiler errors (PlaybackSessionCallback LibraryResult type, Theme Color nullable).
 
 ## Done means (from BUILD-PLAN.md)
 
@@ -132,8 +132,10 @@
 ## CI status
 
 - Last green run: `51981240968` (at commit `7e31281`)
-- All UI, widget, manifest, resources, tests, and docs since then are **uncommitted and uncompiled**
-- First CI run expected to produce compile errors (missing strings, Glance API details, imports) — will be fixed iteratively
+- CI run 52074270040 (commit 989d0f8): **failed** — 13 errors fixed
+- CI run 52075663668 (commit 5dd5135): **failed** — 2 errors fixed
+- CI run 52076008268 (commit 49ab065): pending — last 2 compiler errors fixed
+- Fixes applied: FolderScanner meta() Int key, PlaybackSessionCallback LibraryResult<T> cast, Theme Color nullable, PlayerConnection sleep timer/AbRepeat, OutputProfiles suspend loadAll, PlaybackService MediaLibraryService types, removed playback.playQueue imports, widget defaultWeight removals, QuickTile container access, HomeScreen getValue import, component→ui imports, AppGraph openPlaylist lambdas, PlayerPersistence WINDOW/shuffle Boolean conversion
 
 ## Signing (release APK)
 
