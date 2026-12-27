@@ -123,8 +123,9 @@ fun GlassLabScreen(vm: MusicViewModel, onBack: () -> Unit) {
                 Button(onClick = { showSave = true }, modifier = Modifier.weight(1f)) {
                     Text(stringResource(R.string.glass_lab_save_preset))
                 }
+                val glassLabTitle = stringResource(R.string.glass_lab_title)
                 OutlinedButton(
-                    onClick = { vm.shareTextFile("glass-presets.musicglass", "application/json", store.exportText(), stringResource(R.string.glass_lab_title)) },
+                    onClick = { vm.shareTextFile("glass-presets.musicglass", "application/json", store.exportText(), glassLabTitle) },
                     modifier = Modifier.weight(1f)
                 ) {
                     Text(stringResource(R.string.action_export))

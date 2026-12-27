@@ -150,10 +150,20 @@ fun HealthScreen(vm: MusicViewModel, onBack: () -> Unit) {
                     SectionHeader(stringResource(R.string.health_missing_metadata, current.missingMetadata.size))
                 }
                 items(current.missingMetadata.take(showAllMetadata), key = { "mm_${it.song.key}" }) { entry: MissingMetadata ->
+                    val fieldLabels = entry.fields.map { field ->
+                        when (field) {
+                            "title" -> stringResource(R.string.tag_title)
+                            "artist" -> stringResource(R.string.tag_artist)
+                            "album" -> stringResource(R.string.tag_album)
+                            "year" -> stringResource(R.string.tag_year)
+                            "genre" -> stringResource(R.string.tag_genre)
+                            else -> field
+                        }
+                    }
                     Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
                         SongRow(song = entry.song, showArt = false, showDuration = false)
                         Text(
-                            text = stringResource(R.string.health_missing_fields, entry.fields.joinToString(", ") { fieldLabel(it) }),
+                            text = stringResource(R.string.health_missing_fields, fieldLabels.joinToString(", ")),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(start = 20.dp, bottom = 4.dp)
